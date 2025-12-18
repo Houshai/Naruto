@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Naruto x Attaque des Titans</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #1a1a2e, #16213e);
+  color: #fff;
+  text-align: center;
+  margin: 0; padding: 0;
+}
+header {
+  background: #e63946;
+  padding: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.quiz {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #0f172a;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+}
+button {
+  background: #f5c518;
+  color: #0f172a;
+  border: none;
+  padding: 10px 15px;
+  margin: 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+button:hover {
+  transform: scale(1.05);
+  background: #ffd166;
+}
+.result {
+  font-size: 1.3rem;
+  margin-top: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>⚔️ Quiz : Es-tu Eren ou Naruto ? 🌀</header>
+
+<div class="quiz" id="quiz">
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="status"></p>
+</div>
+
+<script>
+const questions = [
+  // Naruto questions
+  {q:"1️⃣ Si ton ami devient ton ennemi, que fais-tu ?", a:["Je le ramène à la raison 💬","Je le combats jusqu’au bout ⚔️"], n:"Naruto"},
+  {q:"2️⃣ Ton plus grand rêve ?", a:["Devenir Hokage 🌟","Changer le monde 🔥"], n:"Naruto"},
+  {q:"3️⃣ Comment réagis-tu à l’échec ?", a:["Je persévère 💪","Je deviens plus froid et réfléchi ❄️"], n:"Naruto"},
+  {q:"4️⃣ Quelle est ta plus grande force ?", a:["Mon cœur ❤️","Ma détermination 🧠"], n:"Naruto"},
+  {q:"5️⃣ Si tu pouvais avoir un pouvoir ?", a:["Le Rasengan 💫","Le pouvoir du Titan primordial 💥"], n:"mix"},
+
+  // Attaque des Titans questions
+  {q:"6️⃣ Tu découvres un monde en dehors des murs, tu fais quoi ?", a:["Je veux le protéger 🛡️","Je veux le détruire pour sauver les miens ⚔️"], n:"Eren"},
+  {q:"7️⃣ Que penses-tu de la liberté ?", a:["Elle mérite tous les sacrifices 🩸","Elle se partage avec les autres 🤝"], n:"Eren"},
+  {q:"8️⃣ Quelle émotion te guide le plus ?", a:["La colère 😠","L’espoir 🌈"], n:"Eren"},
+  {q:"9️⃣ Face à un ennemi puissant, tu :", a:["L’affrontes seul 💥","Rassembles tes amis 👥"], n:"Eren"},
+  {q:"🔟 Si tu pouvais choisir ton destin :", a:["Je trace ma propre voie ✊","Je protège ceux que j’aime 💖"], n:"mix"}
+];
+
+let current = 0;
+let scores = {Eren:0, Naruto:0};
+
+function showQuestion(){
+  const q = questions[current];
+  document.getElementById("question").innerText = q.q;
+  const ansDiv = document.getElementById("answers");
+  ansDiv.innerHTML="";
+  q.a.forEach(ans=>{
+    const btn = document.createElement("button");
+    btn.innerText = ans;
+    btn.onclick = ()=>answer(ans);
+    ansDiv.appendChild(btn);
+  });
+  document.getElementById("status").innerText = `Question ${current+1} sur ${questions.length}`;
+}
+
+function answer(ans){
+  const q = questions[current];
+  // Attribution logique
+  if(q.n==="Naruto"){
+    if(ans.includes("raison")||ans.includes("Hokage")||ans.includes("persévère")||ans.includes("cœur")||ans.includes("Rasengan")||ans.includes("partage")) scores.Naruto++;
+    else scores.Eren++;
+  } else if(q.n==="Eren"){
+    if(ans.includes("liberté")||ans.includes("détruire")||ans.includes("colère")||ans.includes("affrontes seul")||ans.includes("sacrifices")) scores.Eren++;
+    else scores.Naruto++;
+  } else {
+    if(ans.includes("Titan")||ans.includes("colère")||ans.includes("détruire")||ans.includes("voie")) scores.Eren++;
+    else scores.Naruto++;
+  }
+
+  current++;
+  if(current<questions.length) showQuestion();
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById("question").innerText = "Résultat final 🎯";
+  document.getElementById("answers").innerHTML = "";
+  const res = document.createElement("div");
+  res.className = "result";
+  if(scores.Eren > scores.Naruto) res.innerText = "🔥 Tu es comme Eren Yeager : déterminé, libre et prêt à tout pour tes convictions !";
+  else if(scores.Naruto > scores.Eren) res.innerText = "🌀 Tu es comme Naruto Uzumaki : loyal, courageux et guidé par ton cœur !";
+  else res.innerText = "⚔️ Tu es un mélange entre Eren et Naruto — un idéaliste fort, mais conscient du prix de la liberté.";
+  document.getElementById("answers").appendChild(res);
+  document.getElementById("status").innerText="";
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
